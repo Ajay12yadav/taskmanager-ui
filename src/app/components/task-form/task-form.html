@@ -1,0 +1,41 @@
+<form class="form" #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)">
+  <h2>Add a new task</h2>
+
+  <label>
+    Title
+    <input name="title"
+           [(ngModel)]="model.title"
+           #title="ngModel"
+           required
+           minlength="3" />
+  </label>
+  @if (title.invalid && title.touched) {
+  <small class="error">
+    @if (title.errors?.['required']) { Title is required. }
+    @else if (title.errors?.['minlength']) { Title needs at least 3 characters. }
+  </small>
+  }
+
+  <label>
+    Description
+    <textarea name="description" [(ngModel)]="model.description"></textarea>
+  </label>
+
+  <div class="row">
+    <label>
+      Due date
+      <input type="date" name="dueDate" [(ngModel)]="model.dueDate" required />
+    </label>
+
+    <label>
+      Priority
+      <select name="priority" [(ngModel)]="model.priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="taskForm.invalid">Add task</button>
+</form>

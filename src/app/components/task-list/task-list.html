@@ -1,0 +1,14 @@
+<section class="container">
+  <app-task-form (taskAdded)="addTask($event)" />
+  <h2>My Tasks ({{ completedCount() }} / {{ tasks().length }} done)</h2>
+
+  @if (tasks().length === 0) {
+  <p class="empty">No tasks yet. Enjoy your day!</p>
+  } @else {
+  @for (task of tasks(); track task.id) {
+  <app-task-item [task]="task"
+                 (toggled)="toggleTask($event)"
+                 (deleted)="deleteTask($event)" />
+  }
+  }
+</section>

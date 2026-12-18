@@ -1,0 +1,13 @@
+<div class="task" [class.done]="task().isCompleted">
+  <input type="checkbox"
+         [checked]="task().isCompleted"
+         (change)="toggled.emit(task().id)" />
+
+  <div class="info">
+    <h3><a [routerLink]="['/tasks', task().id]">{{ task().title }}</a></h3>
+    <p>{{ task().description }}</p>
+    <small>Due: {{ task().dueDate | date: 'mediumDate' }}</small>
+  </div>
+
+  <button (click)="deleted.emit(task().id)">Delete</button>
+</div>

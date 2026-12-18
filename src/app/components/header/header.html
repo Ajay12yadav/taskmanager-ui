@@ -1,0 +1,15 @@
+<header class="header" [class.dark]="isDark()">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>{{ subtitle }}</p>
+  </div>
+
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+  </nav>
+
+  <button (click)="toggleTheme()">
+    {{ isDark() ? 'Light mode' : 'Dark mode' }}
+  </button>
+</header>

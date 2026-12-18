@@ -1,0 +1,12 @@
+<section class="page">
+  @if (task(); as t) {
+  <h2>{{ t.title }}</h2>
+  <p>{{ t.description }}</p>
+  <p><strong>Priority:</strong> {{ t.priority }}</p>
+  <p><strong>Due:</strong> {{ t.dueDate | date: 'fullDate' }}</p>
+  <p><strong>Status:</strong> {{ t.isCompleted ? 'Completed' : 'Pending' }}</p>
+  } @else {
+  <p>Task not found.</p>
+  }
+  <a routerLink="/">Back to list</a>
+</section>

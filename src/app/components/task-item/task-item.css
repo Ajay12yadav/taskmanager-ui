@@ -1,0 +1,41 @@
+.task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+  .task.done h3 {
+    text-decoration: line-through;
+    color: #888;
+  }
+
+.info {
+  flex: 1;
+}
+
+h3 {
+  margin: 0 0 4px;
+}
+
+p {
+  margin: 0 0 4px;
+  color: #555;
+}
+
+small {
+  color: #888;
+}
+
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e53935;
+  color: white;
+  cursor: pointer;
+}
